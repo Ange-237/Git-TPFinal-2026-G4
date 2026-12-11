@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "../src/grid.h"
 #include "../src/rules.h"
+#include "../src/settings.h"
 
 static int failures = 0;
 
@@ -67,12 +68,39 @@ static void testBlinker(void)
     CHECK(horizontal, "puis redevient horizontal");
     freeGrid(grid);
 }
+static void testToroidal(void)
+{
+    printf("bords toriques\n");
+    Cell **grid = createEmptyGrid();
+    if (grid == NULL) {
+        printf("  ECHEC allocation de la grille\n");
+        failures++;
+        return;
+    }
 
+    /* une cellule vivante dans chacun des 4 coins */
+    grid[0][0].status = ALIVE;
+    grid[0][GRID_SIZE - 1].status = ALIVE;
+    grid[GRID_SIZE - 1][0].status = ALIVE;
+    grid[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE;
+
+    getSettings()->toroidal = 0;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 0,
+          "sans bords toriques, le coin (0,0) a 0 voisine");
+
+    getSettings()->toroidal = 1;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 3,
+          "avec bords toriques, le coin (0,0) a 3 voisines (les 3 autres coins)");
+
+    getSettings()->toroidal = 0;   /* on remet la valeur par défaut */
+    freeGrid(grid);
+}
 int main(void)
 {
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testToroidal();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);
