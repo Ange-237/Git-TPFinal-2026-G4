@@ -1,10 +1,10 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -Werror -std=c11 -g
 
-SRC     = src/main.c src/grid.c src/rules.c src/display.c
+SRC     = src/main.c src/grid.c src/rules.c src/display.c src/settings.c
 NAME    = gameoflife
 
-TEST_SRC  = tests/test_rules.c src/grid.c src/rules.c
+TEST_SRC  = tests/test_rules.c src/grid.c src/rules.c src/settings.c
 TEST_NAME = test_rules
 
 all: $(NAME)
