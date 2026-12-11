@@ -23,7 +23,17 @@ void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("5 - Paramètres\n");
     printf("0 - Quitter\n");
+}
+
+void printSettingsMenu(void)
+{
+    printf("\n");
+    printf("1 - Changer les symboles\n");
+    printf("2 - Nouvelle grille aléatoire (densité au choix)\n");
+    printf("3 - Activer / désactiver les bords toriques\n");
+    printf("0 - Retour\n");
 }
 
 int askInt(const char *question)
