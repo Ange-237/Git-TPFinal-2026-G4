@@ -19,6 +19,12 @@ Cell **createRandomGrid(void);
 /* Alloue une copie de la grille source. NULL si échec. */
 Cell **copyGrid(Cell **source);
 
+/* Retourne le nombre de cellules vivantes dans la grille. */
+int countAliveCells(Cell **grid);
+
+/* Retourne 1 si les grilles sont identiques, 0 sinon. */
+int gridsAreEqual(Cell **a, Cell **b);
+
 /* Libère toute la mémoire d'une grille (accepte NULL). */
 void freeGrid(Cell **grid);
 

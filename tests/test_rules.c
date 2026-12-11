@@ -51,6 +51,29 @@ static void testCountNeighbours(void)
     freeGrid(grid);
 }
 
+static void testCountAliveCells(void)
+{
+    printf("countAliveCells\n");
+    Cell **grid = createEmptyGrid();
+    CHECK(countAliveCells(grid) == 0, "une grille vide a 0 cellule vivante");
+    grid[2][3].status = ALIVE;
+    grid[4][5].status = ALIVE;
+    CHECK(countAliveCells(grid) == 2, "le nombre de cellules vivantes est compté");
+    freeGrid(grid);
+}
+
+static void testGridsAreEqual(void)
+{
+    printf("gridsAreEqual\n");
+    Cell **a = createEmptyGrid();
+    Cell **b = copyGrid(a);
+    CHECK(gridsAreEqual(a, b) == 1, "deux grilles identiques sont égales");
+    b[0][0].status = ALIVE;
+    CHECK(gridsAreEqual(a, b) == 0, "deux grilles différentes ne sont pas égales");
+    freeGrid(a);
+    freeGrid(b);
+}
+
 static void testBlinker(void)
 {
     printf("nextGeneration\n");
@@ -72,6 +95,8 @@ int main(void)
 {
     testNextState();
     testCountNeighbours();
+    testCountAliveCells();
+    testGridsAreEqual();
     testBlinker();
 
     if (failures > 0) {
