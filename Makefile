@@ -1,7 +1,7 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -Werror -std=c11 -g
 
-SRC     = src/main.c src/grid.c src/rules.c src/display.c
+SRC     = src/main.c src/grid.c src/rules.c src/display.c src/file.c
 NAME    = gameoflife
 
 TEST_SRC  = tests/test_rules.c src/grid.c src/rules.c
