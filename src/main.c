@@ -41,6 +41,19 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+    case 3: {
+        char name[128];
+        if (askString("Nom de la sauvegarde : ", name, sizeof(name))) saveGrid(grid, name);
+    break;
+}
+    case 4: {
+        char path[256];
+        if (askString("Chemin du fichier : ", path, sizeof(path))) {
+        Cell **loaded = loadGrid(path);
+        if (loaded != NULL) { freeGrid(grid); grid = loaded; generation = 0; printGrid(grid, generation); }
+    }
+    break;
+
             default:
                 printf("Option inconnue.\n");
                 break;
